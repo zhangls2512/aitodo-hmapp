@@ -247,6 +247,14 @@ export default class EntryAbility extends UIAbility {
         }
       }
     })
+    hiAppEvent.registerExternalLogManager({
+      onCapacityReached(container) {
+        const files = container.getAllLogFiles()
+        files.forEach(async (item) => {
+          await fileIo.unlink(item)
+        })
+      }
+    })
     const netConnection = connection.createNetConnection()
     netConnection.register(() => {
     })
